@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phantom wallet_Phantom 钱包中文官网_Solana 多链数字资产管理</title>
+<meta name="keywords" content="Phantom 钱包,Phantom 钱包下载,Phantom 中文版,Solana 钱包,多链数字钱包,Web3 钱包,NFT 钱包,数字资产管理,助记词备份,代币兑换,链上安全">
+<meta name="description" content="Phantom 钱包中文站：面向 Web3 用户的多链数字资产管理入口，支持 Solana、以太坊、Polygon、Base 等网络的资产收发、代币兑换、NFT 收藏与 DApp 连接。私钥本地加密存储，签名前提供交易模拟与风险提示，帮助新手与进阶用户更安全地管理链上资产，并提供 iOS 与 Android 下载入口。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="googlebot" content="index,follow">
+<meta name="bingbot" content="index,follow">
+<meta name="baiduspider" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C5CFC'/%3E%3Cpath d='M16 6c-4.4 0-8 3.6-8 8v12l2.7-2.2L13.3 26l2.7-2.2L18.7 26l2.7-2.2L24 26V14c0-4.4-3.6-8-8-8z' fill='%23fff'/%3E%3Ccircle cx='13' cy='14' r='1.6' fill='%237C5CFC'/%3E%3Ccircle cx='19' cy='14' r='1.6' fill='%237C5CFC'/%3E%3C/svg%3E">
+<style>
+/* ============ 变量 ============ */
+:root{
+  --c-primary:#7C5CFC;
+  --c-primary-dark:#5B3FD6;
+  --c-primary-soft:#AB9FF2;
+  --c-primary-tint:#EFEBFF;
+  --c-accent:#2FD3B5;
+  --c-accent-tint:#E4FBF5;
+  --c-ink:#14122B;
+  --c-text:#3B3A52;
+  --c-muted:#71708A;
+  --c-line:#E7E5F2;
+  --c-bg:#FFFFFF;
+  --c-bg-alt:#F7F6FD;
+  --r-sm:10px;
+  --r-md:14px;
+  --r-lg:20px;
+  --r-xl:28px;
+  --sh-sm:0 2px 8px rgba(28,20,70,.06);
+  --sh-md:0 10px 26px rgba(28,20,70,.09);
+  --sh-lg:0 20px 52px rgba(28,20,70,.13);
+  --font:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --maxw:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  font-family:var(--font);
+  color:var(--c-text);
+  background:var(--c-bg);
+  line-height:1.85;
+  font-size:15.5px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img,svg{display:block;max-width:100%}
+a{color:var(--c-primary-dark);text-decoration:none}
+a:hover{color:var(--c-primary)}
+ul,ol{list-style:none}
+h1,h2,h3,h4{color:var(--c-ink);line-height:1.35;font-weight:800;letter-spacing:-.2px}
+.container{width:min(100% - 40px,var(--maxw));margin-inline:auto}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--c-primary);color:#fff;padding:10px 16px;border-radius:0 0 10px 0;z-index:999}
+.skip-link:focus{left:0}
+
+/* ============ 公告条 ============ */
+.notice{
+  background:linear-gradient(90deg,var(--c-primary-dark),var(--c-primary) 60%,#8E6DFF);
+  color:#fff;font-size:13.5px;
+}
+.notice-inner{display:flex;align-items:center;gap:12px;padding:9px 0;flex-wrap:wrap}
+.notice .dot{width:8px;height:8px;border-radius:50%;background:var(--c-accent);box-shadow:0 0 0 4px rgba(47,211,181,.25);flex:none;animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(47,211,181,.25)}50%{box-shadow:0 0 0 8px rgba(47,211,181,.08)}}
+.notice p{flex:1;min-width:200px;color:#F2EEFF}
+.notice a{color:#fff;font-weight:700;border-bottom:1px dashed rgba(255,255,255,.55);white-space:nowrap}
+.notice a:hover{color:#fff;border-bottom-style:solid}
+
+/* ============ 导航 ============ */
+.nav{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--c-line);
+}
+.nav-inner{display:flex;align-items:center;gap:16px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo-mark{
+  width:38px;height:38px;border-radius:12px;
+  background:linear-gradient(140deg,var(--c-primary),var(--c-primary-dark));
+  display:grid;place-items:center;color:#fff;
+  box-shadow:0 6px 16px rgba(124,92,252,.35);
+}
+.logo-mark svg{width:22px;height:22px}
+.logo-text{font-weight:800;font-size:17px;color:var(--c-ink);letter-spacing:-.3px;line-height:1.1}
+.logo-text em{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--c-muted);letter-spacing:1.5px}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:8px}
+.nav-links a{
+  padding:9px 13px;border-radius:999px;font-size:14.5px;font-weight:600;
+  color:var(--c-text);transition:.22s;white-space:nowrap;
+}
+.nav-links a:hover{background:var(--c-primary-tint);color:var(--c-primary-dark)}
+.nav-links a.active{background:var(--c-primary);color:#fff;box-shadow:0 6px 16px rgba(124,92,252,.28)}
+.search-form{display:flex;align-items:center;gap:0;margin-left:auto;background:var(--c-bg-alt);border:1px solid var(--c-line);border-radius:999px;padding:4px 4px 4px 14px}
+.search-form input{
+  border:0;background:transparent;outline:none;font-family:inherit;font-size:14px;
+  color:var(--c-ink);width:150px;
+}
+.search-form input::placeholder{color:#A5A3B8}
+.search-form button{
+  border:0;background:var(--c-primary);color:#fff;width:32px;height:32px;border-radius:50%;
+  cursor:pointer;font-size:13px;line-height:1;transition:.2s;
+}
+.search-form button:hover{background:var(--c-primary-dark)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 24px;border-radius:999px;font-family:inherit;
+  font-size:15px;font-weight:700;cursor:pointer;border:1px solid transparent;
+  transition:transform .25s,box-shadow .25s,background .25s,color .25s;
+  white-space:nowrap;
+}
+.btn-sm{padding:9px 18px;font-size:14px}
+.btn-primary{background:linear-gradient(135deg,var(--c-primary),var(--c-primary-dark));color:#fff;box-shadow:0 10px 24px rgba(124,92,252,.3)}
+.btn-primary:hover{color:#fff;transform:translateY(-2px);box-shadow:0 14px 30px rgba(124,92,252,.42)}
+.btn-ghost{background:#fff;border-color:var(--c-line);color:var(--c-ink)}
+.btn-ghost:hover{color:var(--c-primary-dark);border-color:var(--c-primary-soft);transform:translateY(-2px);box-shadow:var(--sh-sm)}
+.btn-text{background:transparent;color:var(--c-primary-dark);padding:12px 6px}
+.btn-text:hover{color:var(--c-primary);transform:translateX(3px)}
+.menu-toggle{
+  display:none;border:1px solid var(--c-line);background:#fff;color:var(--c-ink);
+  width:42px;height:42px;border-radius:12px;font-size:18px;cursor:pointer;
+}
+
+/* ============ 通用区块 ============ */
+.section{padding:76px 0}
+.section.alt{background:var(--c-bg-alt)}
+.sec-head{max-width:760px;margin-bottom:38px}
+.sec-head h2{font-size:clamp(23px,3vw,34px)}
+.sec-head p{margin-top:12px;color:var(--c-muted);font-size:15.5px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;
+  color:var(--c-primary-dark);background:var(--c-primary-tint);
+  padding:5px 13px;border-radius:999px;margin-bottom:14px;letter-spacing:.6px;
+}
+.grid{display:grid;gap:20px}
+.g-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{
+  background:#fff;border:1px solid var(--c-line);border-radius:var(--r-md);
+  padding:24px;box-shadow:var(--sh-sm);
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh-md);border-color:#DCD6FB}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{font-size:14.5px;color:var(--c-muted);line-height:1.8}
+
+/* ============ 滚动渐显 ============ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .72s ease,transform .72s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ============ Hero ============ */
+.hero{
+  padding:64px 0 78px;
+  background:
+    radial-gradient(880px 480px at 86% -12%,#EFEBFF 0%,transparent 62%),
+    radial-gradient(700px 420px at -6% 18%,#E4FBF5 0%,transparent 58%),
+    linear-gradient(180deg,#FFFFFF 0%,#FBFAFF 100%);
+  overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
+.hero h1{font-size:clamp(29px,4.1vw,50px);line-height:1.24;margin-bottom:18px}
+.hero h1 .hl{
+  background:linear-gradient(120deg,var(--c-primary) 0%,var(--c-primary-dark) 55%,var(--c-accent) 130%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .lead{font-size:16.5px;color:var(--c-muted);max-width:560px;line-height:1.9}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:40px;padding-top:28px;border-top:1px dashed var(--c-line)}
+.hero-stats div{min-width:110px}
+.hero-stats dt{font-size:27px;font-weight:800;color:var(--c-ink);letter-spacing:-.5px;line-height:1.2}
+.hero-stats dd{font-size:13px;color:var(--c-muted);margin-top:4px}
+
+/* 钱包视觉卡 */
+.wallet-card{
+  position:relative;background:#fff;border-radius:var(--r-xl);
+  padding:24px;box-shadow:var(--sh-lg);border:1px solid #EDE9FB;
+}
+.wallet-card::before{
+  content:"";position:absolute;inset:-14px -14px auto auto;width:120px;height:120px;
+  background:radial-gradient(circle,var(--c-primary-soft),transparent 70%);
+  opacity:.55;z-index:-1;border-radius:50%;
+}
+.wc-head{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--c-line)}
+.wc-avatar{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;
+  background:linear-gradient(140deg,var(--c-primary-tint),var(--c-accent-tint));
+}
+.wc-head strong{display:block;font-size:15px;color:var(--c-ink)}
+.wc-head span{font-size:12.5px;color:var(--c-muted)}
+.wc-badge{
+  margin-left:auto;font-size:11.5px;font-weight:700;color:#12806B;
+  background:var(--c-accent-tint);padding:4px 10px;border-radius:999px;
+}
+.wc-balance{padding:18px 0 14px}
+.wc-balance span{font-size:12.5px;color:var(--c-muted)}
+.wc-balance strong{display:block;font-size:31px;font-weight:800;color:var(--c-ink);letter-spacing:-1px;line-height:1.3}
+.wc-balance em{font-style:normal;font-size:12.5px;font-weight:700;color:#12806B;background:var(--c-accent-tint);padding:3px 9px;border-radius:999px;display:inline-block;margin-top:6px}
+.wc-list{display:grid;gap:8px;margin:6px 0 18px}
+.wc-list li{
+  display:flex;align-items:center;gap:10px;font-size:13.5px;
+  background:var(--c-bg-alt);border-radius:var(--r-sm);padding:10px 12px;
+}
+.wc-list .tok{width:22px;height:22px;border-radius:50%;flex:none}
+.tok-sol{background:linear-gradient(135deg,#9945FF,#14F195)}
+.tok-eth{background:linear-gradient(135deg,#627EEA,#A7B6F5)}
+.tok-usdc{background:linear-gradient(135deg,#2775CA,#7FB6F0)}
+.wc-list b{margin-left:auto;color:var(--c-ink);font-weight:700}
+.wc-list i{font-style:normal;font-size:12px;color:#12806B;min-width:52px;text-align:right}
+.wc-actions{display:flex;gap:8px}
+.wc-actions button{
+  flex:1;border:1px solid var(--c-line);background:#fff;border-radius:var(--r-sm);
+  padding:10px 6px;font-family:inherit;font-size:13px;font-weight:700;color:var(--c-text);
+  cursor:pointer;transition:.22s;
+}
+.wc-actions button:hover{background:var(--c-primary-tint);border-color:var(--c-primary-soft);color:var(--c-primary-dark)}
+
+/* ============ 筛选 chips ============ */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{
+  border:1px solid var(--c-line);background:#fff;color:var(--c-text);
+  padding:8px 18px;border-radius:999px;font-family:inherit;font-size:13.5px;font-weight:600;
+  cursor:pointer;transition:.22s;
+}
+.chip:hover{border-color:var(--c-primary-soft);color:var(--c-primary-dark)}
+.chip.active{background:var(--c-primary);border-color:var(--c-primary);color:#fff;box-shadow:0 8px 18px rgba(124,92,252,.28)}
+
+/* 内容卡片 */
+.content-card{display:flex;flex-direction:column;gap:12px}
+.content-card .cc-top{display:flex;align-items:center;gap:10px}
+.content-card .tag{
+  font-size:11.5px;font-weight:700;color:var(--c-primary-dark);
+  background:var(--c-primary-tint);padding:3px 10px;border-radius:999px;
+}
+.content-card .state{font-size:11.5px;font-weight:700;color:#8A6A00;background:#FFF6DD;padding:3px 10px;border-radius:999px;margin-left:auto}
+.content-card h3{font-size:16.5px}
+.content-card .more{margin-top:auto;font-size:13.5px;font-weight:700;color:var(--c-primary-dark)}
+.content-card .more:hover{color:var(--c-primary)}
+
+/* ============ 功能六宫格 ============ */
+.feature{display:flex;gap:16px;align-items:flex-start}
+.feature .fi{
+  width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center;font-size:22px;
+  background:linear-gradient(140deg,var(--c-primary-tint),#F3F0FF);
+  border:1px solid #E8E2FF;
+}
+.feature h3{font-size:16px;margin-bottom:6px}
+.feature p{font-size:14px;color:var(--c-muted)}
+
+/* ============ 优势区 ============ */
+.adv-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+.adv-list{display:grid;gap:16px}
+.adv-list li{
+  display:flex;gap:13px;align-items:flex-start;background:#fff;
+  border:1px solid var(--c-line);border-radius:var(--r-md);padding:16px 18px;box-shadow:var(--sh-sm);
+  transition:transform .3s,box-shadow .3s;
+}
+.adv-list li:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
+.adv-list .check{
+  width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--c-accent-tint);color:#12806B;font-size:13px;font-weight:800;
+}
+.adv-list strong{display:block;font-size:15px;color:var(--c-ink);margin-bottom:2px}
+.adv-list span{font-size:13.5px;color:var(--c-muted)}
+.bars{background:#fff;border:1px solid var(--c-line);border-radius:var(--r-lg);padding:26px;box-shadow:var(--sh-sm)}
+.bars h3{font-size:16px;margin-bottom:4px}
+.bars .hint{font-size:13px;color:var(--c-muted);margin-bottom:20px}
+.bar-item{margin-bottom:18px}
+.bar-item .bar-top{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;color:var(--c-text);margin-bottom:7px}
+.bar-item .bar-top b{color:var(--c-primary-dark)}
+.bar{height:9px;border-radius:999px;background:var(--c-bg-alt);overflow:hidden}
+.bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--c-primary),var(--c-primary-soft) 70%,var(--c-accent));transition:width 1.1s ease}
+
+/* ============ 步骤 ============ */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:step}
+.step{position:relative;background:#fff;border:1px solid var(--c-line);border-radius:var(--r-md);padding:26px 22px;box-shadow:var(--sh-sm);transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+.step .num{
+  counter-increment:step;content:counter(step);
+  width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--c-primary),var(--c-primary-dark));color:#fff;
+  font-weight:800;font-size:16px;margin-bottom:14px;box-shadow:0 8px 18px rgba(124,92,252,.28);
+}
+.step .num::before{content:counter(step)}
+.step h3{font-size:15.5px;margin-bottom:6px}
+.step p{font-size:13.5px;color:var(--c-muted)}
+.dl-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* ============ 特色细节 ============ */
+.mini{
+  background:#fff;border:1px solid var(--c-line);border-radius:var(--r-md);
+  padding:18px;box-shadow:var(--sh-sm);transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.mini:hover{transform:translateY(-4px);box-shadow:var(--sh-md);border-color:#DCD6FB}
+.mini .mi{font-size:20px;margin-bottom:8px}
+.mini h4{font-size:14.5px;margin-bottom:4px}
+.mini p{font-size:13px;color:var(--c-muted);line-height:1.75}
+
+/* ============ 深度内容 ============ */
+.deep-grid{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:36px;align-items:start}
+.article{background:#fff;border:1px solid var(--c-line);border-radius:var(--r-lg);padding:34px;box-shadow:var(--sh-sm)}
+.article header h3{font-size:clamp(20px,2.4vw,26px);line-height:1.4;margin-bottom:10px}
+.article .meta{font-size:13px;color:var(--c-muted);display:flex;flex-wrap:wrap;gap:14px;padding-bottom:18px;border-bottom:1px dashed var(--c-line);margin-bottom:22px}
+.article h4{font-size:17px;margin:26px 0 10px;padding-left:12px;border-left:4px solid var(--c-primary-soft)}
+.article p{font-size:15px;color:var(--c-text);line-height:1.9;margin-bottom:12px}
+.article ul.pts{display:grid;gap:8px;margin:10px 0 14px}
+.article ul.pts li{position:relative;padding-left:20px;font-size:14.5px;color:var(--c-text)}
+.article ul.pts li::before{content:"";position:absolute;left:4px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--c-primary-soft)}
+.article .callout{
+  background:var(--c-primary-tint);border-radius:var(--r-md);padding:16px 18px;
+  font-size:14px;color:var(--c-primary-dark);font-weight:600;margin:16px 0;
+}
+.toc{
+  position:sticky;top:100px;background:#fff;border:1px solid var(--c-line);
+  border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-sm);
+}
+.toc h4{font-size:14px;letter-spacing:.6px;color:var(--c-muted);margin-bottom:12px;text-transform:uppercase}
+.toc ol{display:grid;gap:2px;counter-reset:toc}
+.toc li a{
+  display:block;padding:8px 10px;border-radius:var(--r-sm);font-size:13.5px;
+  color:var(--c-text);font-weight:600;transition:.2s;border-left:3px solid transparent;
+}
+.toc li a:hover{background:var(--c-bg-alt);color:var(--c-primary-dark);border-left-color:var(--c-primary-soft)}
+
+/* ============ 评价 ============ */
+.review{display:flex;flex-direction:column;gap:14px}
+.review .stars{color:#F5A623;font-size:14px;letter-spacing:2px}
+.review p{font-size:14.5px;color:var(--c-text);line-height:1.85}
+.review .who{display:flex;align-items:center;gap:11px;margin-top:auto;padding-top:8px}
+.review .ava{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;
+  background:linear-gradient(140deg,var(--c-primary),var(--c-primary-soft));
+}
+.review .who strong{display:block;font-size:14px;color:var(--c-ink)}
+.review .who span{font-size:12px;color:var(--c-muted)}
+
+/* ============ 新闻 ============ */
+.news-item{display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-bottom:1px dashed var(--c-line)}
+.news-item:last-child{border-bottom:0}
+.news-item time{font-size:12.5px;font-weight:700;color:var(--c-primary-dark);background:var(--c-primary-tint);border-radius:8px;padding:5px 10px;white-space:nowrap;flex:none;line-height:1.6}
+.news-item h4{font-size:15.5px;margin-bottom:4px}
+.news-item p{font-size:13.5px;color:var(--c-muted)}
+.news-item a{font-size:13.5px;font-weight:700}
+
+/* ============ 时间线 ============ */
+.timeline{position:relative;display:grid;gap:0;padding-left:8px}
+.timeline::before{content:"";position:absolute;left:17px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--c-primary-soft),var(--c-accent))}
+.tl-item{position:relative;padding:0 0 26px 52px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item .dot{
+  position:absolute;left:8px;top:6px;width:20px;height:20px;border-radius:50%;
+  background:#fff;border:3px solid var(--c-primary);box-shadow:0 0 0 4px rgba(124,92,252,.12);
+}
+.tl-item time{font-size:12.5px;font-weight:800;color:var(--c-primary-dark);letter-spacing:.5px}
+.tl-item h4{font-size:15.5px;margin:3px 0 4px}
+.tl-item p{font-size:13.5px;color:var(--c-muted)}
+
+/* ============ Bento ============ */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(118px,auto);gap:16px;grid-auto-flow:dense}
+.bento-card{
+  background:#fff;border:1px solid var(--c-line);border-radius:var(--r-md);padding:20px;
+  box-shadow:var(--sh-sm);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column;
+}
+.bento-card:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+.bento-card .bt{font-size:11.5px;font-weight:800;color:var(--c-primary-dark);letter-spacing:.6px;margin-bottom:8px}
+.bento-card h4{font-size:16px;margin-bottom:6px}
+.bento-card p{font-size:13px;color:var(--c-muted);line-height:1.75}
+.bento-card.b-2x2{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#F5F1FF,#EFFBF8);border-color:#E4DDFB}
+.bento-card.b-2x2 h4{font-size:22px}
+.bento-card.b-2x1{grid-column:span 2}
+.bento-card .bstat{margin-top:auto;font-size:26px;font-weight:800;color:var(--c-ink);letter-spacing:-.6px}
+
+/* ============ 社区留言 ============ */
+.msg{display:flex;gap:12px;background:#fff;border:1px solid var(--c-line);border-radius:var(--r-md);padding:16px;box-shadow:var(--sh-sm)}
+.msg .ava{
+  width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;
+  font-size:14px;font-weight:800;color:#fff;background:linear-gradient(140deg,#9E8BFF,#6C4DE8);
+}
+.msg .body strong{font-size:13.5px;color:var(--c-ink);display:block}
+.msg .body span{font-size:11.5px;color:var(--c-muted)}
+.msg .body p{font-size:13.5px;margin-top:6px;color:var(--c-text)}
+
+/* ============ FAQ ============ */
+.faq-wrap{max-width:900px}
+details.faq{
+  background:#fff;border:1px solid var(--c-line);border-radius:var(--r-md);
+  padding:0;margin-bottom:12px;box-shadow:var(--sh-sm);overflow:hidden;transition:border-color .25s,box-shadow .25s;
+}
+details.faq[open]{border-color:var(--c-primary-soft);box-shadow:var(--sh-md)}
+details.faq summary{
+  cursor:pointer;list-style:none;padding:18px 22px;font-weight:700;font-size:15.5px;color:var(--c-ink);
+  display:flex;align-items:center;gap:12px;transition:.2s;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{
+  content:"+";margin-left:auto;font-size:20px;font-weight:400;color:var(--c-primary);
+  transition:transform .25s;line-height:1;
+}
+details.faq[open] summary::after{transform:rotate(45deg)}
+details.faq summary:hover{background:var(--c-bg-alt)}
+details.faq .ans{padding:0 22px 20px;font-size:14.5px;color:var(--c-muted);line-height:1.9}
+details.faq .ans a{font-weight:700}
+
+/* ============ 侧栏 ============ */
+.sidebar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.side-card{background:#fff;border:1px solid var(--c-line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--sh-sm)}
+.side-card h3{font-size:15.5px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.side-card h3::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(180deg,var(--c-primary),var(--c-accent))}
+.rank{display:grid;gap:12px;counter-reset:rk}
+.rank li{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--c-text)}
+.rank li::before{
+  counter-increment:rk;content:counter(rk);
+  width:22px;height:22px;border-radius:7px;flex:none;display:grid;place-items:center;
+  font-size:12px;font-weight:800;color:var(--c-primary-dark);background:var(--c-primary-tint);
+}
+.rank li:nth-child(1)::before{background:var(--c-primary);color:#fff}
+.rank li:nth-child(2)::before{background:var(--c-primary-soft);color:#fff}
+.rank li a{color:var(--c-text);font-weight:600}
+.rank li a:hover{color:var(--c-primary-dark)}
+.tags{display:flex;flex-wrap:wrap;gap:9px}
+.tags a{
+  font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;
+  background:var(--c-bg-alt);color:var(--c-text);border:1px solid var(--c-line);transition:.22s;
+}
+.tags a:hover{background:var(--c-primary);color:#fff;border-color:var(--c-primary)}
+
+/* ============ Footer ============ */
+footer{background:#14122B;color:#B9B6CE;padding:64px 0 0;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px}
+.foot-brand .logo-text{color:#fff}
+.foot-brand .logo-text em{color:#8B87A8}
+.foot-brand p{font-size:13.5px;line-height:1.9;margin-top:16px;color:#9B98B4;max-width:320px}
+footer h4{color:#fff;font-size:14px;margin-bottom:16px;letter-spacing:.5px}
+footer ul{display:grid;gap:10px}
+footer ul a{color:#B9B6CE;font-size:13.5px;transition:.2s}
+footer ul a:hover{color:#fff;padding-left:3px}
+.foot-bottom{
+  border-top:1px solid #262344;padding:22px 0 30px;font-size:12.5px;color:#8683A0;
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;
+}
+.foot-bottom .disc{max-width:720px;line-height:1.85}
+
+/* ============ 悬浮球 ============ */
+.fab{
+  position:fixed;right:22px;bottom:26px;z-index:80;
+  width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(140deg,var(--c-primary),var(--c-primary-dark));color:#fff;
+  font-size:20px;display:grid;place-items:center;
+  box-shadow:0 14px 32px rgba(124,92,252,.45);
+  transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .3s,background .3s;
+}
+.fab:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 18px 40px rgba(124,92,252,.55)}
+.fab .ico{display:block;transition:transform .35s}
+.fab.is-open .ico{transform:rotate(180deg)}
+
+/* ============ 响应式 ============ */
+@media (max-width:1080px){
+  .nav-links a{padding:9px 10px;font-size:13.5px}
+  .search-form input{width:110px}
+  .hero-grid{gap:36px}
+  .adv-grid{grid-template-columns:1fr;gap:32px}
+  .deep-grid{grid-template-columns:1fr}
+  .toc{position:static}
+}
+@media (max-width:1000px){
+  .g-3,.g-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sidebar-grid{grid-template-columns:1fr 1fr}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media (max-width:900px){
+  .search-form{display:none}
+  .nav-links{
+    position:absolute;left:0;right:0;top:72px;
+    flex-direction:column;align-items:stretch;gap:2px;
+    background:#fff;border-bottom:1px solid var(--c-line);
+    padding:12px 20px 18px;display:none;box-shadow:var(--sh-md);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 14px;border-radius:var(--r-sm)}
+  .menu-toggle{display:grid;place-items:center;margin-left:auto}
+  .nav-inner .btn-sm{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{order:-1;max-width:460px}
+  .hero{padding:44px 0 60px}
+}
+@media (max-width:640px){
+  .container{width:calc(100% - 32px)}
+  .section{padding:54px 0}
+  .g-2,.g-3,.g-4,.steps,.sidebar-grid,.bento{grid-template-columns:1fr}
+  .bento-card.b-2x2,.bento-card.b-2x1{grid-column:span 1;grid-row:auto}
+  .hero-stats{gap:24px}
+  .article{padding:22px}
+  .notice-inner{font-size:12.5px}
+  .foot-grid{grid-template-columns:1fr}
+  .wallet-card{padding:18px}
+  .fab{right:16px;bottom:18px;width:48px;height:48px}
+}
+</style>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?f059b3a482d69bd0c6bdd62e883bc328";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<!-- ============ 顶部公告条 ============ -->
+<div class="notice" role="region" aria-label="站点公告">
+  <div class="container notice-inner">
+    <span class="dot" aria-hidden="true"></span>
+    <p>Phantom 钱包新版上线：Solana 与以太坊多链资产统一视图，签名前可查看交易模拟结果</p>
+    <a href="#features">了解多链资产管理能力 →</a>
+  </div>
+</div>
+
+<!-- ============ 粘性导航 ============ -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#main" aria-label="Phantom 钱包首页">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" focusable="false">
+          <path d="M12 2C7.6 2 4 5.6 4 10v10.4l2.5-2 2.5 2 2.5-2 2.5 2 2.5-2 2.5 2V10c0-4.4-3.6-8-8-8Z" fill="currentColor"/>
+          <circle cx="9" cy="10" r="1.5" fill="#7C5CFC"/>
+          <circle cx="15" cy="10" r="1.5" fill="#7C5CFC"/>
+        </svg>
+      </span>
+      <span class="logo-text">Phantom<em>WALLET 中文</em></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#content" class="active">钱包指南</a>
+      <a href="#features">核心功能</a>
+      <a href="#advantages">安全优势</a>
+      <a href="#steps">下载安装</a>
+      <a href="#deep">深度解读</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+
+    <form class="search-form" role="search" aria-label="站内搜索">
+      <input type="search" id="siteSearch" placeholder="搜索功能 / 教程" aria-label="搜索 Phantom 钱包功能与教程">
+      <button type="submit" aria-label="提交搜索">🔍</button>
+    </form>
+
+    <a class="btn btn-primary btn-sm" href="#steps">立即下载</a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ Hero ============ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">多链数字资产钱包 · 中文使用指南</span>
+        <h1 id="heroTitle">Phantom 钱包：用一个入口管理你的 <span class="hl">Solana 与多链数字资产</span></h1>
+        <p class="lead">
+          Phantom 钱包是一款面向 Web3 用户的自托管数字资产钱包。它把 Solana、以太坊、Polygon、Base 等网络的资产、NFT 与 DApp 连接集中在一个界面里，签名前还能看到交易模拟与风险提示，让新手也能一步步完成从创建钱包到第一笔链上交易的全过程。
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" data-download="ios" href="#steps" aria-label="下载 Phantom 钱包 iOS 版本">iOS 下载</a>
+          <a class="btn btn-ghost" data-download="android" href="#steps" aria-label="下载 Phantom 钱包 Android 版本">Android 下载</a>
+          <a class="btn btn-text" href="#features">查看 Phantom 钱包多链功能 →</a>
+        </div>
+        <dl class="hero-stats">
+          <div>
+            <dt>5+</dt>
+            <dd>主流公链网络支持</dd>
+          </div>
+          <div>
+            <dt>3 端</dt>
+            <dd>浏览器扩展 / iOS / Android</dd>
+          </div>
+          <div>
+            <dt>100%</dt>
+            <dd>私钥本地加密存储</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="wallet-card" role="img" aria-label="Phantom 钱包界面示意：展示多链资产余额、代币列表与快捷操作按钮">
+          <div class="wc-head">
+            <span class="wc-avatar" aria-hidden="true">👻</span>
+            <div>
+              <strong>主账户 · Main</strong>
+              <span>Solana 网络 · 已同步</span>
+            </div>
+            <span class="wc-badge">运行中</span>
+          </div>
+          <div class="wc-balance">
+            <span>资产估值（示例数据）</span>
+            <strong>$12,480.65</strong>
+            <em>今日 +4.32%</em>
+          </div>
+          <ul class="wc-list">
+            <li><span class="tok tok-sol" aria-hidden="true"></span> SOL <b>18.42</b> <i>+3.1%</i></li>
+            <li><span class="tok tok-eth" aria-hidden="true"></span> ETH <b>1.286</b> <i>+1.8%</i></li>
+            <li><span class="tok tok-usdc" aria-hidden="true"></span> USDC <b>2,400</b> <i>0.0%</i></li>
+          </ul>
+          <div class="wc-actions">
+            <button type="button" aria-label="示意按钮：发送资产">发送</button>
+            <button type="button" aria-label="示意按钮：接收资产">接收</button>
+            <button type="button" aria-label="示意按钮：代币兑换">兑换</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 核心内容区 ============ -->
+  <section class="section" id="content" aria-labelledby="contentTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">内容精选</span>
+        <h2 id="contentTitle">从新手到进阶：Phantom 钱包实用内容精选</h2>
+        <p>围绕 Phantom 钱包的实际使用场景，我们把常见问题拆成可执行的短篇内容。你可以按标签筛选，快速找到当下最需要的部分。</p>
+      </div>
+
+      <div class="chips reveal" role="group" aria-label="内容分类筛选">
+        <button class="chip active" data-filter="all" aria-pressed="true">全部内容</button>
+        <button class="chip" data-filter="guide" aria-pressed="false">新手指南</button>
+        <button class="chip" data-filter="safe" aria-pressed="false">安全防护</button>
+        <button class="chip" data-filter="nft" aria-pressed="false">NFT</button>
+        <button class="chip" data-filter="trade" aria-pressed="false">交易实操</button>
+      </div>
+
+      <div class="grid g-3">
+        <article class="card content-card reveal" data-cat="guide">
+          <div class="cc-top"><span class="tag">新手指南</span><span class="state">已更新</span></div>
+          <h3>5 分钟创建你的第一个 Phantom 钱包</h3>
+          <p>从设置密码、生成助记词到备份到离线介质，一次讲清楚每个步骤该注意什么，避免把助记词截图存进相册。</p>
+          <a class="more" href="#deep">阅读 Phantom 钱包创建流程 →</a>
+        </article>
+
+        <article class="card content-card reveal" data-cat="guide">
+          <div class="cc-top"><span class="tag">新手指南</span><span class="state">必读</span></div>
+          <h3>Solana 链上手续费与确认速度解析</h3>
+          <p>为什么有时候手续费只有 0.000005 SOL？网络拥堵时该不该提高优先费？用一张对照表帮你看懂链上成本。</p>
+          <a class="more" href="#deep">了解 Solana 钱包手续费 →</a>
+        </article>
+
+        <article class="card content-card reveal" data-cat="safe">
+          <div class="cc-top"><span class="tag">安全防护</span><span class="state">重点</span></div>
+          <h3>识别可疑签名请求的 6 个信号</h3>
+          <p>无限授权、陌生合约地址、异常的空投链接——Phantom 钱包的交易模拟能提前暴露大部分风险，但最终判断仍在你手上。</p>
+          <a class="more" href="#advantages">查看钱包安全机制 →</a>
+        </article>
+
+        <article class="card content-card reveal" data-cat="nft">
+          <div class="cc-top"><span class="tag">NFT</span><span class="state">热门</span></div>
+          <h3>NFT 收藏管理：整理你的数字藏品</h3>
+          <p>如何在 Phantom 钱包中按系列归类 NFT、隐藏垃圾空投，并把有价值的藏品固定展示在首页顶部。</p>
+          <a class="more" href="#features">了解 NFT 管理功能 →</a>
+        </article>
+
+        <article class="card content-card reveal" data-cat="trade">
+          <div class="cc-top"><span class="tag">交易实操</span><span class="state">实操</span></div>
+          <h3>代币兑换滑点设置实操</h3>
+          <p>滑点太低交易失败、太高容易被夹。结合流动性深度与波动率，给出不同币种的滑点参考区间。</p>
+          <a class="more" href="#features">查看内置兑换说明 →</a>
+        </article>
+
+        <article class="card content-card reveal" data-cat="trade">
+          <div class="cc-top"><span class="tag">交易实操</span><span class="state">新</span></div>
+          <h3>多链资产迁移检查清单</h3>
+          <p>跨链前先确认目标网络、Gas 代币余额与收款地址格式，这份清单能帮你避开 90% 的转错链问题。</p>
+          <a class="more" href="#trending">查看多链趋势内容 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 核心功能/服务区 ============ -->
+  <section class="section alt" id="features" aria-labelledby="featuresTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">六项核心功能</span>
+        <h2 id="featuresTitle">Phantom 钱包能为你做什么</h2>
+        <p>不是把所有功能堆在首页，而是围绕「收到资产 → 看懂交易 → 安全签名」这条主线，把六件事做扎实。</p>
+      </div>
+
+      <div class="grid g-3">
+        <article class="card feature reveal">
+          <span class="fi" aria-hidden="true">🔗</span>
+          <div>
+            <h3>多链资产管理</h3>
+            <p>在同一账户下查看 Solana、以太坊、Polygon、Base 等网络的代币余额，切换网络无需反复登录。</p>
+          </div>
+        </article>
+        <article class="card feature reveal">
+          <span class="fi" aria-hidden="true">🔄</span>
+          <div>
+            <h3>内置代币兑换</h3>
+            <p>聚合多家流动性来源，兑换前展示预估到账数量、价格影响与手续费构成，避免盲签。</p>
+          </div>
+        </article>
+        <article class="card feature reveal">
+          <span class="fi" aria-hidden="true">🖼️</span>
+          <div>
+            <h3>NFT 收藏与展示</h3>
+            <p>自动识别链上 NFT 藏品，支持按系列分组、隐藏可疑空投，图片与元数据加载更轻量。</p>
+          </div>
+        </article>
+        <article class="card feature reveal">
+          <span class="fi" aria-hidden="true">🥩</span>
+          <div>
+            <h3>SOL 质押入口</h3>
+            <p>在钱包内选择验证节点完成质押，查看预计年化与解锁周期，质押状态实时同步。</p>
+          </div>
+        </article>
+        <article class="card feature reveal">
+          <span class="fi" aria-hidden="true">🌐</span>
+          <div>
+            <h3>DApp 连接与授权管理</h3>
+            <p>通过 WalletConnect 或内置浏览器连接 DApp，随时查看并一键断开已授权的站点。</p>
+          </div>
+        </article>
+        <article class="card feature reveal">
+          <span class="fi" aria-hidden="true">🛡️</span>
+          <div>
+            <h3>交易模拟与风险提示</h3>
+            <p>签名前模拟执行结果，展示余额变化、授权范围与可疑合约标记，把判断依据摆在你面前。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 核心优势区 ============ -->
+  <section class="section" id="advantages" aria-labelledby="advTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">为什么选择 Phantom 钱包</span>
+        <h2 id="advTitle">自托管、看得懂、可回退的数字资产管理方式</h2>
+        <p>钱包的本质是替你保管私钥并清楚地告诉你「这笔交易会发生什么」。这两件事，Phantom 钱包都放在第一位。</p>
+      </div>
+
+      <div class="adv-grid">
+        <ul class="adv-list reveal">
+          <li>
+            <span class="check" aria-hidden="true">✓</span>
+            <div><strong>非托管架构</strong><span>助记词与私钥只在你本机加密保存，服务端不保留任何可用于恢复钱包的信息。</span></div>
+          </li>
+          <li>
+            <span class="check" aria-hidden="true">✓</span>
+            <div><strong>多链统一视图</strong><span>不同网络的代币与 NFT 汇总在同一页，省去在多个钱包之间来回切换的成本。</span></div>
+          </li>
+          <li>
+            <span class="check" aria-hidden="true">✓</span>
+            <div><strong>签名前先模拟</strong><span>交易模拟会展示资产变化与授权范围，异常合约会被标注提醒。</span></div>
+          </li>
+          <li>
+            <span class="check" aria-hidden="true">✓</span>
+            <div><strong>多账户切换</strong><span>主账户、测试账户、收藏账户分开管理，一键切换且互不干扰。</span></div>
+          </li>
+          <li>
+            <span class="check" aria-hidden="true">✓</span>
+            <div><strong>三端体验一致</strong><span>浏览器扩展、iOS 与 Android 客户端保持相同的操作逻辑与视觉语言。</span></div>
+          </li>
+          <li>
+            <span class="check" aria-hidden="true">✓</span>
+            <div><strong>硬件钱包兼容</strong><span>可与主流硬件钱包配合使用，把私钥完全离线保存。</span></div>
+          </li>
+        </ul>
+
+        <div class="bars reveal" aria-label="Phantom 钱包能力指标">
+          <h3>能力覆盖情况</h3>
+          <p class="hint">以下为产品能力维度的示意指标，用于说明功能覆盖方向。</p>
+
+          <div class="bar-item">
+            <div class="bar-top"><span>私钥本地加密存储</span><b>100%</b></div>
+            <div class="bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="私钥本地加密存储 100%"><span style="width:100%"></span></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span>签名前交易模拟</span><b>100%</b></div>
+            <div class="bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="签名前交易模拟 100%"><span style="width:100%"></span></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span>多链资产统一展示</span><b>95%</b></div>
+            <div class="bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" aria-label="多链资产统一展示 95%"><span style="width:95%"></span></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span>常用操作三步内完成</span><b>90%</b></div>
+            <div class="bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="常用操作三步内完成 90%"><span style="width:90%"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 使用步骤 ============ -->
+  <section class="section alt" id="steps" aria-labelledby="stepsTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">四步开始使用</span>
+        <h2 id="stepsTitle">从下载 Phantom 钱包到完成第一笔链上交易</h2>
+        <p>整个过程通常在 10 分钟内完成。建议第一次操作时准备一张纸和一支笔，用来手写助记词。</p>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <div class="num" aria-hidden="true"></div>
+          <h3>下载并安装</h3>
+          <p>根据设备选择 iOS、Android 或浏览器扩展版本，安装完成后打开应用。</p>
+        </article>
+        <article class="step reveal">
+          <div class="num" aria-hidden="true"></div>
+          <h3>创建或导入钱包</h3>
+          <p>新建钱包会生成 12 个助记词，手写抄录并离线保存；已有钱包可通过助记词导入。</p>
+        </article>
+        <article class="step reveal">
+          <div class="num" aria-hidden="true"></div>
+          <h3>接收或购买资产</h3>
+          <p>复制收款地址从交易所转入，或使用法币通道购买，注意选择正确的网络。</p>
+        </article>
+        <article class="step reveal">
+          <div class="num" aria-hidden="true"></div>
+          <h3>连接 DApp 与交易</h3>
+          <p>在浏览器中打开 DApp 发起连接，签名前仔细核对交易模拟中的资产变化。</p>
+        </article>
+      </div>
+
+      <div class="dl-row reveal">
+        <!-- 下载链接在页面底部 JavaScript 的 DOWNLOAD_LINKS 中统一配置 -->
+        <a class="btn btn-primary" data-download="ios" href="#steps" aria-label="前往下载 Phantom 钱包 iOS 版本">iOS 下载入口</a>
+        <a class="btn btn-primary" data-download="android" href="#steps" aria-label="前往下载 Phantom 钱包 Android 版本">Android 下载入口</a>
+        <a class="btn btn-ghost" href="#faq">下载前先看常见问题</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 特色细节区 ============ -->
+  <section class="section" id="details" aria-labelledby="detailsTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">细节体验</span>
+        <h2 id="detailsTitle">这些小设计，让日常用钱包少踩坑</h2>
+        <p>钱包是每天都要打开的工具，顺手与否往往取决于几个不起眼的细节。</p>
+      </div>
+
+      <div class="grid g-4">
+        <article class="mini reveal"><div class="mi" aria-hidden="true">🎨</div><h4>可定制头像</h4><p>为每个账户设置不同配色的幽灵头像，多账户切换时一眼分辨。</p></article>
+        <article class="mini reveal"><div class="mi" aria-hidden="true">🌗</div><h4>深浅主题</h4><p>跟随系统自动切换深色与浅色主题，夜间查看资产不刺眼。</p></article>
+        <article class="mini reveal"><div class="mi" aria-hidden="true">📋</div><h4>一键复制地址</h4><p>点击地址即可复制，并附带网络标签，减少复制到错误网络的情况。</p></article>
+        <article class="mini reveal"><div class="mi" aria-hidden="true">🔍</div><h4>交易模拟预览</h4><p>签名前展示余额变化、授权额度与合约来源，风险信息优先呈现。</p></article>
+        <article class="mini reveal"><div class="mi" aria-hidden="true">🗂️</div><h4>多账户分组</h4><p>按用途给账户打标签，测试网与主网账户互不混淆。</p></article>
+        <article class="mini reveal"><div class="mi" aria-hidden="true">🔐</div><h4>硬件钱包支持</h4><p>连接硬件钱包后，关键签名在离线设备完成，私钥不触网。</p></article>
+        <article class="mini reveal"><div class="mi" aria-hidden="true">🌍</div><h4>多语言界面</h4><p>支持简体中文等多语言切换，术语保持一致便于对照教程。</p></article>
+        <article class="mini reveal"><div class="mi" aria-hidden="true">📱</div><h4>收款二维码</h4><p>生成带网络信息的收款码，线下或跨设备转账更省事。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 深度内容区 + 目录 ============ -->
+  <section class="section alt" id="deep" aria-labelledby="deepTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">深度解读</span>
+        <h2 id="deepTitle">Phantom 钱包多链资产管理实操拆解</h2>
+        <p>一篇文章讲完从助记词备份到第一笔链上交易的完整链路，建议收藏后按顺序对照操作。</p>
+      </div>
+
+      <div class="deep-grid">
+        <article class="article reveal">
+          <header>
+            <h3>从助记词到第一笔交易：Phantom 钱包多链资产管理实操拆解</h3>
+            <div class="meta">
+              <span>📅 更新于 2025 年</span>
+              <span>⏱ 阅读约 12 分钟</span>
+              <span>🏷 新手指南 · 安全防护 · 多链资产</span>
+            </div>
+          </header>
+
+          <h4 id="art-1">一、为什么多链钱包正在变成刚需</h4>
+          <p>
+            过去用户往往只在一条链上活动，钱包只要管好一条链就够了。但现在的情况是：SOL 在 Solana 上质押，稳定币在以太坊上收付，NFT 可能分布在 Base 或 Polygon。如果每条链都要单独装一个钱包，助记词要备份多份，资产要反复切换查看，出错概率会显著上升。
+          </p>
+          <p>
+            Phantom 钱包解决的就是这个「分散」问题：一套助记词、一个界面，覆盖多条网络的资产视图。切换网络只是切换视图，不需要重新登录或重新导入。
+          </p>
+
+          <h4 id="art-2">二、助记词与私钥的安全边界</h4>
+          <p>
+            自托管钱包意味着你自己就是银行。Phantom 钱包不会、也无法帮你找回助记词，这既是它的安全性来源，也是它最大的风险点。
+          </p>
+          <ul class="pts">
+            <li>助记词只用手写抄录，禁止截图、存云笔记、发到聊天软件。</li>
+            <li>准备两份物理备份，分别放在不同地点，避免单点丢失。</li>
+            <li>任何人向你索要助记词，无论自称客服还是官方人员，都是诈骗。</li>
+            <li>不要在联网设备上拍照保存，也不要用输入法联想功能逐词输入。</li>
+          </ul>
+          <div class="callout">提示：官方支持人员永远不会主动索要你的助记词或私钥。</div>
+
+          <h4 id="art-3">三、资产显示与网络添加</h4>
+          <p>
+            初次打开钱包时，默认只显示主流资产。如果某笔转账后余额没有出现，先确认两件事：一是收款地址是否属于当前选中的网络，二是该代币是否需要手动添加合约地址。多数情况下问题不在钱包，而在「网络选错了」。
+          </p>
+          <p>
+            在 Phantom 钱包中添加自定义代币时，务必从官方渠道核对合约地址。搜索结果中排名靠前不代表安全，仿冒代币常常使用极其相似的名称与图标。
+          </p>
+
+          <h4 id="art-4">四、签名前的交易模拟为什么重要</h4>
+          <p>
+            链上交易一旦上链就无法撤销。Phantom 钱包在签名前会给出交易模拟结果，展示这笔操作会带来的资产变化、授权额度以及交互合约。看到「授权无限额度」「转出全部余额」这类结果时，就应该停下来重新确认来源。
+          </p>
+          <p>
+            交易模拟不能 100% 拦截风险，它只是把判断依据摆在你面前。真正的安全习惯是：不点击来历不明的空投链接，不在陌生网站随意连接钱包，定期清理已授权的 DApp。
+          </p>
+
+          <h4 id="art-5">五、新手常见误区清单</h4>
+          <ul class="pts">
+            <li>把助记词存在手机相册或微信收藏里。</li>
+            <li>在不同链之间转账时没有确认目标网络。</li>
+            <li>为了抢空投，向陌生合约授权全部代币额度。</li>
+            <li>看到「钱包升级」弹窗就点击，实际是钓鱼页面。</li>
+            <li>没有预留 Gas 代币，导致资产无法转出。</li>
+          </ul>
+          <p>
+            把这些检查项固定成操作习惯之后，多链资产管理其实并不复杂。先慢后快，永远比先快后痛要划算。
+          </p>
+        </article>
+
+        <aside class="toc reveal" aria-label="本文目录">
+          <h4>本文目录</h4>
+          <ol>
+            <li><a href="#art-1">一、为什么多链钱包成刚需</a></li>
+            <li><a href="#art-2">二、助记词与私钥的安全边界</a></li>
+            <li><a href="#art-3">三、资产显示与网络添加</a></li>
+            <li><a href="#art-4">四、签名前的交易模拟</a></li>
+            <li><a href="#art-5">五、新手常见误区清单</a></li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 用户评价 ============ -->
+  <section class="section" id="reviews" aria-labelledby="reviewsTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">用户怎么说</span>
+        <h2 id="reviewsTitle">使用 Phantom 钱包的真实体验</h2>
+        <p>以下内容为演示页面的示例评价，用于呈现版式结构。</p>
+      </div>
+
+      <div class="grid g-4">
+        <article class="card review reveal">
+          <div class="stars" aria-label="评分 5 分（满分 5 分）">★★★★★</div>
+          <p>「之前用一个钱包玩 Solana，另一个看以太坊，切换来切换去很乱。现在一个界面看完全部资产，NFT 也终于能归类整理了。」</p>
+          <div class="who"><span class="ava" aria-hidden="true">林</span><div><strong>林同学</strong><span>NFT 收藏者</span></div></div>
+        </article>
+        <article class="card review reveal">
+          <div class="stars" aria-label="评分 5 分（满分 5 分）">★★★★★</div>
+          <p>「交易模拟这个功能救过我一次。签名前看到会把全部 USDC 授权出去，立刻退出来检查，果然是钓鱼站。」</p>
+          <div class="who"><span class="ava" aria-hidden="true">周</span><div><strong>周先生</strong><span>DeFi 参与者</span></div></div>
+        </article>
+        <article class="card review reveal">
+          <div class="stars" aria-label="评分 4 分（满分 5 分）">★★★★☆</div>
+          <p>「作为完全的新手，助记词备份和转账网络提示写得比较清楚，按着教程走一遍就上手了。希望后续中文教程再多一些。」</p>
+          <div class="who"><span class="ava" aria-hidden="true">陈</span><div><strong>陈女士</strong><span>Web3 新手</span></div></div>
+        </article>
+        <article class="card review reveal">
+          <div class="stars" aria-label="评分 5 分（满分 5 分）">★★★★★</div>
+          <p>「多账户分开管理这点很实用，测试网账户和主网账户再也不会混在一起，做开发调试的时候省心不少。」</p>
+          <div class="who"><span class="ava" aria-hidden="true">吴</span><div><strong>吴工</strong><span>链上开发者</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 平台动态 ============ -->
+  <section class="section alt" id="news" aria-labelledby="newsTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">平台动态</span>
+        <h2 id="newsTitle">Phantom 钱包近期更新与公告</h2>
+        <p>持续跟进产品能力变化，更新节奏与版本说明保持一致。</p>
+      </div>
+
+      <div class="grid g-2">
+        <div class="card reveal">
+          <div class="news-item">
+            <time>2025 · 最新</time>
+            <div>
+              <h4>交易模拟面板升级，支持展示授权额度变化</h4>
+              <p>签名前可查看代币授权范围与资产净变化，风险提示更直观。</p>
+              <a href="#advantages">了解 Phantom 钱包安全机制 →</a>
+            </div>
+          </div>
+          <div class="news-item">
+            <time>2025 · 版本</time>
+            <div>
+              <h4>多链资产视图支持自定义排序</h4>
+              <p>常用代币可固定在首页顶部，隐藏小额粉尘资产。</p>
+              <a href="#features">查看多链资产管理功能 →</a>
+            </div>
+          </div>
+          <div class="news-item">
+            <time>2025 · 文档</time>
+            <div>
+              <h4>中文帮助中心新增 12 篇操作指引</h4>
+              <p>覆盖助记词备份、代币添加、DApp 授权管理等常见场景。</p>
+              <a href="#content">浏览 Phantom 钱包实用内容 →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="news-item">
+            <time>2025 · 生态</time>
+            <div>
+              <h4>Solana 生态 DApp 连接体验优化</h4>
+              <p>连接授权页面统一展示站点域名与请求权限，减少误授权。</p>
+              <a href="#features">了解 DApp 连接与授权管理 →</a>
+            </div>
+          </div>
+          <div class="news-item">
+            <time>2025 · 版本</time>
+            <div>
+              <h4>NFT 画廊加载性能提升</h4>
+              <p>大图按需加载，藏品数量较多时滚动更流畅。</p>
+              <a href="#details">查看 NFT 收藏展示细节 →</a>
+            </div>
+          </div>
+          <div class="news-item">
+            <time>2025 · 公告</time>
+            <div>
+              <h4>安全提醒：警惕冒充官方客服的钓鱼行为</h4>
+              <p>官方不会通过任何渠道索要助记词，请勿向他人透露。</p>
+              <a href="#faq">阅读 Phantom 钱包安全常见问题 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 时间线 ============ -->
+  <section class="section" id="timeline" aria-labelledby="timelineTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">能力演进</span>
+        <h2 id="timelineTitle">Phantom 钱包功能发展时间线</h2>
+        <p>从单一链钱包到多链资产管理入口，产品能力的演进大致经历了这几个阶段。</p>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <span class="dot" aria-hidden="true"></span>
+          <time>阶段一</time>
+          <h4>专注 Solana 生态</h4>
+          <p>以 Solana 资产收发与代币管理为核心，建立轻量、快速的使用体验。</p>
+        </div>
+        <div class="tl-item">
+          <span class="dot" aria-hidden="true"></span>
+          <time>阶段二</time>
+          <h4>扩展多链支持</h4>
+          <p>逐步接入以太坊、Polygon 等网络，资产视图开始统一呈现。</p>
+        </div>
+        <div class="tl-item">
+          <span class="dot" aria-hidden="true"></span>
+          <time>阶段三</time>
+          <h4>内置兑换与 NFT 画廊</h4>
+          <p>聚合流动性完成代币兑换，NFT 收藏展示成为独立页面模块。</p>
+        </div>
+        <div class="tl-item">
+          <span class="dot" aria-hidden="true"></span>
+          <time>阶段四</time>
+          <h4>多端同步与硬件钱包</h4>
+          <p>浏览器扩展、iOS 与 Android 三端体验统一，支持硬件钱包签名。</p>
+        </div>
+        <div class="tl-item">
+          <span class="dot" aria-hidden="true"></span>
+          <time>阶段五</time>
+          <h4>交易模拟与风险提示体系</h4>
+          <p>签名前的模拟预览与可疑合约标记成为标准流程，安全前置。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 趋势 / 热门内容 Bento ============ -->
+  <section class="section alt" id="trending" aria-labelledby="trendTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">趋势与热门</span>
+        <h2 id="trendTitle">近期被反复查看的 Phantom 钱包话题</h2>
+        <p>这些内容在新手与进阶用户中被检索频次较高，可作为了解钱包能力的切入点。</p>
+      </div>
+
+      <div class="bento">
+        <article class="bento-card b-2x2 reveal">
+          <span class="bt">热门 TOP 1</span>
+          <h4>多链资产统一视图</h4>
+          <p>把 Solana 与以太坊资产放在同一页，是用户搜索与讨论最多的功能。核心价值在于：不用记住每条链的入口，也不用反复切换钱包，资产分布一目了然。</p>
+          <span class="bstat">4 条主链 · 1 个界面</span>
+        </article>
+        <article class="bento-card reveal">
+          <span class="bt">趋势</span>
+          <h4>Solana 生态</h4>
+          <p>低手续费与快速确认，适合高频小额交互。</p>
+        </article>
+        <article class="bento-card reveal">
+          <span class="bt">趋势</span>
+          <h4>NFT 管理</h4>
+          <p>分类、隐藏、固定展示，三步整理藏品。</p>
+        </article>
+        <article class="bento-card b-2x1 reveal">
+          <span class="bt">重点关注</span>
+          <h4>签名安全与授权清理</h4>
+          <p>定期查看已连接的 DApp 与授权额度，是降低资产风险最有效的方式之一。</p>
+        </article>
+        <article class="bento-card reveal">
+          <span class="bt">热门</span>
+          <h4>代币兑换</h4>
+          <p>滑点与价格影响，是兑换前最该看懂的两个数字。</p>
+        </article>
+        <article class="bento-card b-2x1 reveal">
+          <span class="bt">新手指南</span>
+          <h4>助记词备份的正确姿势</h4>
+          <p>手写两份、分地存放、永不拍照、永不外传。这四条原则比任何技巧都重要。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 社区评论 ============ -->
+  <section class="section" id="community" aria-labelledby="communityTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">社区留言</span>
+        <h2 id="communityTitle">大家在 Phantom 钱包社区里聊什么</h2>
+        <p>以下为演示用的示例留言，用于展示社区互动模块的结构。</p>
+      </div>
+
+      <div class="grid g-3">
+        <div class="msg reveal">
+          <span class="ava" aria-hidden="true">阿</span>
+          <div class="body"><strong>阿哲</strong><span>2 小时前</span><p>请问测试网账户和主网账户可以放在同一个钱包里吗？</p></div>
+        </div>
+        <div class="msg reveal">
+          <span class="ava" aria-hidden="true">小</span>
+          <div class="body"><strong>小满</strong><span>5 小时前</span><p>可以，多账户分开建就行，切换的时候头像颜色不一样，不容易点错。</p></div>
+        </div>
+        <div class="msg reveal">
+          <span class="ava" aria-hidden="true">N</span>
+          <div class="body"><strong>Nova</strong><span>昨天</span><p>交易模拟里显示「授权全部余额」，这种是不是一定要拒绝？</p></div>
+        </div>
+        <div class="msg reveal">
+          <span class="ava" aria-hidden="true">L</span>
+          <div class="body"><strong>Leo</strong><span>昨天</span><p>建议拒绝。除非你完全信任那个合约，否则只授权需要的数量。</p></div>
+        </div>
+        <div class="msg reveal">
+          <span class="ava" aria-hidden="true">柒</span>
+          <div class="body"><strong>柒月</strong><span>2 天前</span><p>转账后余额没显示，是不是要手动添加代币合约？</p></div>
+        </div>
+        <div class="msg reveal">
+          <span class="ava" aria-hidden="true">森</span>
+          <div class="body"><strong>森林</strong><span>2 天前</span><p>先确认网络选对没有，选错网络是余额不显示最常见的原因。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section alt" id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于 Phantom 钱包的高频疑问</h2>
+        <p>点击问题展开答案，同一时间只展开一项，方便逐条阅读。</p>
+      </div>
+
+      <div class="faq-wrap reveal">
+        <details class="faq" open>
+          <summary>Phantom 钱包是托管钱包吗？</summary>
+          <div class="ans">不是。Phantom 钱包属于自托管钱包，助记词与私钥只在你自己的设备上加密保存，官方无法代你找回或转移资产。这也意味着一旦助记词丢失，资产将无法恢复，请务必做好离线备份。</div>
+        </details>
+        <details class="faq">
+          <summary>如何下载正版 Phantom 钱包？</summary>
+          <div class="ans">请通过本页的 iOS 与 Android 下载入口前往对应的官方应用商店，或从浏览器官方扩展商店安装。不要从论坛、网盘或陌生人发来的安装包获取，仿冒客户端是常见的资产被盗原因。</div>
+        </details>
+        <details class="faq">
+          <summary>转账后资产没有显示怎么办？</summary>
+          <div class="ans">先确认收款地址所在的网络是否与当前选中的网络一致；其次检查该代币是否需要手动添加合约地址；最后核对交易哈希在区块浏览器上的状态。多数「资产消失」的情况其实是网络选择错误。</div>
+        </details>
+        <details class="faq">
+          <summary>交易模拟能保证我的资产安全吗？</summary>
+          <div class="ans">交易模拟会展示资产变化与授权范围，能提前暴露大部分高风险操作，但它不是万能的。真正的安全依赖你的操作习惯：不点陌生链接、不随意连接钱包、定期清理 DApp 授权、助记词永不外传。</div>
+        </details>
+        <details class="faq">
+          <summary>是否支持多条公链和硬件钱包？</summary>
+          <div class="ans">支持。Phantom 钱包可在同一界面管理 Solana、以太坊、Polygon、Base 等网络的资产，并可配合主流硬件钱包使用，让私钥完全离线保存。具体支持列表以客户端内实际显示为准。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 侧栏模块 ============ -->
+  <aside class="section" aria-label="侧栏信息">
+    <div class="container">
+      <div class="sidebar-grid">
+        <section class="side-card reveal" aria-labelledby="rankTitle">
+          <h3 id="rankTitle">热门排行</h3>
+          <ol class="rank">
+            <li><a href="#features">Phantom 钱包多链资产视图怎么用</a></li>
+            <li><a href="#deep">助记词备份的四条铁律</a></li>
+            <li><a href="#advantages">签名前的交易模拟怎么看</a></li>
+            <li><a href="#content">Solana 钱包手续费全解析</a></li>
+            <li><a href="#details">NFT 藏品如何分类与隐藏</a></li>
+          </ol>
+        </section>
+
+        <section class="side-card reveal" aria-labelledby="tagTitle">
+          <h3 id="tagTitle">话题标签</h3>
+          <div class="tags">
+            <a href="#features">Phantom 钱包</a>
+            <a href="#features">多链数字钱包</a>
+            <a href="#content">Solana 钱包</a>
+            <a href="#advantages">链上安全</a>
+            <a href="#content">NFT 管理</a>
+            <a href="#features">代币兑换</a>
+            <a href="#steps">钱包下载</a>
+            <a href="#deep">助记词备份</a>
+            <a href="#trending">DApp 连接</a>
+          </div>
+        </section>
+
+        <section class="side-card reveal" aria-labelledby="statusTitle">
+          <h3 id="statusTitle">当前状态 / 进度</h3>
+          <div class="bar-item">
+            <div class="bar-top"><span>中文教程库更新</span><b>92%</b></div>
+            <div class="bar" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="中文教程库更新 92%"><span style="width:92%"></span></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span>帮助中心问题覆盖</span><b>86%</b></div>
+            <div class="bar" role="progressbar" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100" aria-label="帮助中心问题覆盖 86%"><span style="width:86%"></span></div>
+          </div>
+          <div class="bar-item" style="margin-bottom:0">
+            <div class="bar-top"><span>多语言界面完善度</span><b>78%</b></div>
+            <div class="bar" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="多语言界面完善度 78%"><span style="width:78%"></span></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<!-- ============ Footer ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#main" aria-label="返回 Phantom 钱包首页">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <path d="M12 2C7.6 2 4 5.6 4 10v10.4l2.5-2 2.5 2 2.5-2 2.5 2 2.5-2 2.5 2V10c0-4.4-3.6-8-8-8Z" fill="currentColor"/>
+              <circle cx="9" cy="10" r="1.5" fill="#7C5CFC"/>
+              <circle cx="15" cy="10" r="1.5" fill="#7C5CFC"/>
+            </svg>
+          </span>
+          <span class="logo-text">Phantom<em>WALLET 中文</em></span>
+        </a>
+        <p>Phantom 钱包中文介绍站，围绕多链数字资产管理、NFT 收藏与链上安全，为 Web3 用户提供可对照操作的内容与使用说明。</p>
+      </div>
+
+      <div>
+        <h4>产品能力</h4>
+        <ul>
+          <li><a href="#features">多链资产管理</a></li>
+          <li><a href="#features">内置代币兑换</a></li>
+          <li><a href="#features">NFT 收藏展示</a></li>
+          <li><a href="#steps">iOS / Android 下载</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>学习资源</h4>
+        <ul>
+          <li><a href="#content">新手指南</a></li>
+          <li><a href="#advantages">安全防护</a></li>
+          <li><a href="#deep">多链实操拆解</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>社区与联系</h4>
+        <ul>
+          <li><a href="#news">平台动态</a></li>
+          <li><a href="#community">用户留言</a></li>
+          <li><a href="#trending">热门话题</a></li>
+          <li><a href="#faq">示例联系邮箱：contact@example.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2025 Phantom 钱包中文介绍站 · 保留所有权利</span>
+      <span class="disc">免责声明：本页面为演示性质的品牌形象页面，所展示的数据、评价与动态均为示例内容，不构成任何投资建议。加密资产价格波动较大，链上操作不可撤销，请在充分了解风险后自行决策。</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ 悬浮球 ============ -->
+<button class="fab" id="fab" aria-label="回到顶部" title="回到顶部">
+  <span class="ico" aria-hidden="true">↑</span>
+</button>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     ① 下载链接配置区 —— 只需修改这里，页面所有下载按钮同步生效
+     ========================================================= */
+  var DOWNLOAD_LINKS = {
+    ios: 'https://apps.apple.com/app/你的应用ID',                  // ← 替换为你的 iOS 下载地址
+    android: 'https://play.google.com/store/apps/details?id=你的包名' // ← 替换为你的 Android 下载地址
+  };
+
+  document.querySelectorAll('[data-download]').forEach(function (el) {
+    var key = el.getAttribute('data-download');
+    if (DOWNLOAD_LINKS[key]) {
+      el.setAttribute('href', DOWNLOAD_LINKS[key]);
+    }
+  });
+
+  /* =========================================================
+     ② 滚动进入视口渐显动画
+     ========================================================= */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* =========================================================
+     ③ 进度条进入视口后播放
+     ========================================================= */
+  var bars = document.querySelectorAll('.bar span');
+  bars.forEach(function (bar) {
+    var target = bar.style.width;
+    bar.style.width = '0%';
+    setTimeout(function () { bar.style.width = target; }, 260);
+  });
+
+  /* =========================================================
+     ④ 导航链接 active 切换 + 移动端菜单收起
+     ========================================================= */
+  var navLinks = document.getElementById('navLinks');
+  var menuToggle = document.getElementById('menuToggle');
+
+  document.querySelectorAll('.nav-links a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      document.querySelectorAll('.nav-links a').forEach(function (a) {
+        a.classList.remove('active');
+      });
+      link.classList.add('active');
+      if (navLinks) navLinks.classList.remove('open');
+      if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* =========================================================
+     ⑤ 移动端菜单展开 / 收起
+     ========================================================= */
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', function () {
+      var isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      menuToggle.setAttribute('aria-label', isOpen ? '收起导航菜单' : '展开导航菜单');
+    });
+  }
+
+  /* =========================================================
+     ⑥ 筛选 chips：切换 active 并过滤内容卡片
+     ========================================================= */
+  var chips = document.querySelectorAll('.chip');
+  var contentCards = document.querySelectorAll('#content .content-card');
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) {
+        c.classList.remove('active');
+        c.setAttribute('aria-pressed', 'false');
+      });
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed', 'true');
+
+      var filter = chip.getAttribute('data-filter');
+      contentCards.forEach(function (card) {
+        var cats = (card.getAttribute('data-cat') || '').split(' ');
+        var show = (filter === 'all') || cats.indexOf(filter) !== -1;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  /* =========================================================
+     ⑦ FAQ 手风琴：展开一项时收起其他项
+     ========================================================= */
+  var faqs = document.querySelectorAll('#faq details.faq');
+  faqs.forEach(function (item) {
+    item.addEventListener('toggle', function () {
+      if (item.open) {
+        faqs.forEach(function (other) {
+          if (other !== item) other.open = false;
+        });
+      }
+    });
+  });
+
+  /* =========================================================
+     ⑧ 悬浮球：切换状态并平滑回到顶部
+     ========================================================= */
+  var fab = document.getElementById('fab');
+  if (fab) {
+    fab.addEventListener('click', function () {
+      var isOpen = fab.classList.toggle('is-open');
+      fab.setAttribute('aria-label', isOpen ? '收起快捷状态' : '回到顶部');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* =========================================================
+     ⑨ 站内搜索（演示：阻止表单默认提交）
+     ========================================================= */
+  var searchForm = document.querySelector('.search-form');
+  if (searchForm) {
+    searchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('siteSearch');
+      if (input && input.value.trim()) {
+        document.getElementById('content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  /* =========================================================
+     ⑩ 滚动时同步导航高亮（简单实现）
+     ========================================================= */
+  var sections = ['content', 'features', 'advantages', 'steps', 'deep', 'faq'];
+  var navMap = {};
+  document.querySelectorAll('.nav-links a').forEach(function (a) {
+    var href = a.getAttribute('href') || '';
+    if (href.charAt(0) === '#') navMap[href.slice(1)] = a;
+  });
+
+  if ('IntersectionObserver' in window) {
+    var secObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && navMap[entry.target.id]) {
+          document.querySelectorAll('.nav-links a').forEach(function (a) {
+            a.classList.remove('active');
+          });
+          navMap[entry.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+
+    sections.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) secObserver.observe(el);
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
